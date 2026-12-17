@@ -27,7 +27,10 @@ namespace rf
 		//in radian
         double Angle() const { return angle; }
         std::vector<Point2d<double>> RectPoints();
-        Rect BoundingRect ();
+        Rect BoundingRect();
+
+		bool Contains(const Point2d<double>& pt) const;
+
 	private:
 		Point2d<double> center; // center
 		double width;			 // right bottom point

@@ -87,3 +87,20 @@ void RotatedRect::Set(const Point2d<double> &center_, double width_, double heig
     return rectPoints;
 }
 
+ bool RotatedRect::Contains(const Point2d<double>& pt) const
+ {
+     double dx = pt.x - center.x;
+     double dy = pt.y - center.y;
+
+     // Вращение в локальную систему координат прямоугольника
+     double rad = angle * PI_RR / 180.0;
+     double cosA = std::cos(rad);
+     double sinA = std::sin(rad);
+
+     double localX = dx * cosA + dy * sinA;
+     double localY = -dx * sinA + dy * cosA;
+
+     return (std::abs(localX) <= width * 0.5) &&
+         (std::abs(localY) <=height * 0.5);
+ }
+
