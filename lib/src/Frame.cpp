@@ -15,7 +15,9 @@ Frame::	Frame( uint64_t id_, uint64_t timestamp_,  uint32_t width_,  uint32_t he
     , frame(size,0)
     , offsetX (offsetX)
     , offsetY (offsetY)
-{}
+{
+    frame.resize(size);
+}
 
 Frame::Frame(    uint64_t id_, uint64_t timestamp_,  uint32_t width_,  uint32_t height_, 
         PixelFormatType pixelFormat_, uint32_t offsetX_, uint32_t offsetY_,  uint32_t size, uint8_t* ptrData):
